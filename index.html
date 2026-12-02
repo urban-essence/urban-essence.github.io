@@ -4970,10 +4970,10 @@ for(let i=0;i<item.quantity;i++){
 
 totalQuantity++;
 
-if(totalQuantity===2){
+if(totalQuantity===2 && cart.some(i=>products.find(p=>p.id===i.id)?.name.toLowerCase().includes("billetera")) && cart.some(i=>products.find(p=>p.id===i.id)?.name.toLowerCase().includes("correa"))){
 
 secondProduct=product;
-discount=product.price*0.10;
+discount=cart.reduce((sum,i)=>{const p=products.find(x=>x.id===i.id);return sum+(p&&(/billetera|correa/i.test(p.name))?p.price*i.quantity:0);},0)*0.10;
 
 break;
 
@@ -5149,7 +5149,7 @@ if(promoElement){
 
 promoElement.innerHTML=`
 🎉 <strong>¡Promoción activa!</strong><br>
-El segundo producto tiene <strong>10% de descuento</strong>.
+Tienes <strong>10% de descuento en tu combo</strong> de billetera + correa.
 `;
 
 promoElement.style.display="block";
@@ -5294,7 +5294,7 @@ const promotion=getCartPromotion();
 if(promotion.totalQuantity>=2){
 
 showToast(
-"🎉 ¡Tienes 10% de descuento en tu segundo producto!"
+"🎄 ¡Feliz Navidad! Tienes 10% de descuento en tu combo de billetera + correa."
 );
 
 }
@@ -5733,7 +5733,7 @@ total-promotion.discount
 if(promotion.discount>0){
 
 message+=
-`\n🎉 Promoción: 10% de descuento en el segundo producto = -S/ ${promotion.discount.toFixed(2)}`;
+`\n🎉 Promoción: 10% de descuento en el combo de billetera + correa = -S/ ${promotion.discount.toFixed(2)}`;
 
 }
 
