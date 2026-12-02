@@ -5637,7 +5637,10 @@ await shareProduct(id);
    PEDIDO POR WHATSAPP
 ========================================================= */
 
+function chooseWhatsAppNumber(){const choice=prompt("Elige a qué número quieres escribir por WhatsApp:\n\n1. +51 987 822 032\n2. +51 986 788 414\n\nEscribe 1 o 2:");if(choice==="1")return "51987822032";if(choice==="2")return "51986788414";if(choice!==null)alert("Elige 1 o 2 para continuar.");return null;}
 function sendWhatsAppOrder(){
+  const selectedNumber=chooseWhatsAppNumber();if(!selectedNumber)return;
+
 
 if(cart.length===0){
 
@@ -5763,7 +5766,7 @@ message+=
 
 
 const url=
-`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+`https://wa.me/${selectedNumber}?text=${encodeURIComponent(message)}`;
 
 
 window.open(
