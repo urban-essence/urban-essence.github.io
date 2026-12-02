@@ -5637,9 +5637,9 @@ await shareProduct(id);
    PEDIDO POR WHATSAPP
 ========================================================= */
 
-function chooseWhatsAppNumber(){const choice=prompt("Elige a qué número quieres escribir por WhatsApp:\n\n1. +51 987 822 032\n2. +51 986 788 414\n\nEscribe 1 o 2:");if(choice==="1")return "51987822032";if(choice==="2")return "51986788414";if(choice!==null)alert("Elige 1 o 2 para continuar.");return null;}
-function sendWhatsAppOrder(){
-  const selectedNumber=chooseWhatsAppNumber();if(!selectedNumber)return;
+function chooseWhatsAppNumber(){return new Promise(resolve=>{const o=document.createElement("div");o.style.cssText="position:fixed;inset:0;z-index:99999;background:#000c;display:flex;align-items:center;justify-content:center;padding:20px";o.innerHTML=`<div role="dialog" aria-modal="true" style="background:#111;border:1px solid #d4af37;border-radius:16px;padding:28px 20px;width:min(100%,420px);text-align:center;color:#fff"><button data-x style="float:right;background:none;border:0;color:#f1d35c;font-size:28px">×</button><h2 style="color:#f1d35c">¿A qué número quieres escribir?</h2><p>Elige uno para continuar por WhatsApp</p><button data-n="51987822032" style="display:block;width:100%;padding:16px;margin:12px 0;background:#1d1d1d;color:#f1d35c;border:1px solid #d4af37;border-radius:12px;font-size:18px">+51 987 822 032</button><button data-n="51986788414" style="display:block;width:100%;padding:16px;margin:12px 0;background:#1d1d1d;color:#f1d35c;border:1px solid #d4af37;border-radius:12px;font-size:18px">+51 986 788 414</button></div>`;o.onclick=e=>{if(e.target.dataset.n||e.target.dataset.x||e.target===o){const n=e.target.dataset.n||null;o.remove();resolve(n)}};document.body.append(o);});}
+async function sendWhatsAppOrder(){
+  const selectedNumber=await chooseWhatsAppNumber();if(!selectedNumber)return;
 
 
 if(cart.length===0){
