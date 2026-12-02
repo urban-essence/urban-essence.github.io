@@ -4973,7 +4973,7 @@ totalQuantity++;
 if(totalQuantity===2 && cart.some(i=>products.find(p=>p.id===i.id)?.name.toLowerCase().includes("billetera")) && cart.some(i=>products.find(p=>p.id===i.id)?.name.toLowerCase().includes("correa"))){
 
 secondProduct=product;
-discount=cart.reduce((sum,i)=>{const p=products.find(x=>x.id===i.id);return sum+(p&&(/billetera|correa/i.test(p.name))?p.price*i.quantity:0);},0)*0.10;
+const wallet=cart.map(i=>products.find(p=>p.id===i.id)).find(p=>p&&/billetera/i.test(p.name));const belt=cart.map(i=>products.find(p=>p.id===i.id)).find(p=>p&&/correa/i.test(p.name));discount=(wallet.price+belt.price)*0.10;
 
 break;
 
@@ -5149,7 +5149,7 @@ if(promoElement){
 
 promoElement.innerHTML=`
 🎄 <strong>¡Feliz Navidad!</strong><br>
-Tienes <strong>10% de descuento en tu combo</strong> de billetera + correa.
+Tienes <strong>10% de descuento en un solo combo</strong> (una billetera + una correa).
 `;
 
 promoElement.style.display="block";
@@ -5733,7 +5733,7 @@ total-promotion.discount
 if(promotion.discount>0){
 
 message+=
-`\n🎉 Promoción: 10% de descuento en el combo de billetera + correa = -S/ ${promotion.discount.toFixed(2)}`;
+`\n🎉 Promoción: 10% de descuento en un solo combo (una billetera + una correa) = -S/ ${promotion.discount.toFixed(2)}`;
 
 }
 
@@ -6169,6 +6169,6 @@ if(headerSearch && mainSearch){
 <script>
 function closeChristmasPromo(){const x=document.getElementById("christmasPromo");if(!x)return;x.style.display="none";x.setAttribute("aria-hidden","true");document.body.style.overflow="";}
 const promoStyle=document.createElement("style");promoStyle.textContent=".christmas-promo-overlay{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.84);backdrop-filter:blur(5px)}.christmas-promo-card{position:relative;display:grid;grid-template-columns:1fr 1fr;width:min(900px,100%);min-height:420px;overflow:hidden;border:1px solid #d4af37;border-radius:18px;background:#101010;color:#fff;box-shadow:0 25px 90px rgba(0,0,0,.7)}.christmas-promo-image{min-height:420px;overflow:hidden}.christmas-promo-image img{display:block;width:100%;height:100%;min-height:420px;object-fit:cover}.christmas-promo-copy{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 30px;text-align:center;background:radial-gradient(circle at top,rgba(212,175,55,.15),transparent 58%),#101010}.christmas-promo-kicker{margin-bottom:10px;color:#f1d35c;font-size:13px;font-weight:bold;letter-spacing:3px;text-transform:uppercase}.christmas-promo-title{color:#f5e7b3;font-family:'Playfair Display',Georgia,serif;font-size:clamp(32px,5vw,48px);line-height:1.05}.christmas-promo-discount{margin:12px 0 8px;color:#f1d35c;font-size:clamp(54px,8vw,76px);font-weight:900;line-height:1}.christmas-promo-description{max-width:350px;margin:8px 0 22px;color:#eee;font-size:17px;line-height:1.55}.christmas-promo-cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:13px 24px;border:1px solid #d4af37;border-radius:999px;background:#d4af37;color:#090909;font-weight:bold;text-decoration:none}.christmas-promo-note{margin-top:13px;color:#aaa;font-size:12px;line-height:1.4}.christmas-promo-close{position:absolute;top:12px;right:12px;z-index:2;display:grid;width:42px;height:42px;place-items:center;border:1px solid #d4af37;border-radius:50%;background:rgba(0,0,0,.8);color:#fff;font-size:28px;cursor:pointer}@media(max-width:620px){.christmas-promo-overlay{padding:14px}.christmas-promo-card{grid-template-columns:1fr;width:min(430px,100%);max-height:90vh;overflow-y:auto}.christmas-promo-image,.christmas-promo-image img{min-height:0;height:clamp(190px,34vh,270px)}.christmas-promo-copy{padding:24px 22px 28px}.christmas-promo-discount{font-size:60px}}";document.head.appendChild(promoStyle);
-document.body.insertAdjacentHTML("afterbegin",'<div class="christmas-promo-overlay" id="christmasPromo" aria-hidden="false"><section class="christmas-promo-card" role="dialog" aria-modal="true" aria-labelledby="christmasPromoTitle"><button class="christmas-promo-close" type="button" onclick="closeChristmasPromo()" aria-label="Cerrar promoción">×</button><div class="christmas-promo-image"><img src="hero-collage-v2.webp" alt="Collage de billetera y correa Urban Essence"></div><div class="christmas-promo-copy"><p class="christmas-promo-kicker">Especial de Navidad</p><h2 class="christmas-promo-title" id="christmasPromoTitle">¡El descuentazo!</h2><div class="christmas-promo-discount">10% OFF</div><p class="christmas-promo-description">Lleva una billetera, de varón o mujer, y una correa. ¡El descuento se aplica al combo!</p><a href="#productos" class="christmas-promo-cta" onclick="closeChristmasPromo()">ELEGIR MI COMBO</a><p class="christmas-promo-note">Promoción válida al comprar juntos una billetera y una correa.</p></div></section></div>');
+document.body.insertAdjacentHTML("afterbegin",'<div class="christmas-promo-overlay" id="christmasPromo" aria-hidden="false"><section class="christmas-promo-card" role="dialog" aria-modal="true" aria-labelledby="christmasPromoTitle"><button class="christmas-promo-close" type="button" onclick="closeChristmasPromo()" aria-label="Cerrar promoción">×</button><div class="christmas-promo-image"><img src="hero-collage-v2.webp" alt="Collage de billetera y correa Urban Essence"></div><div class="christmas-promo-copy"><p class="christmas-promo-kicker">Especial de Navidad</p><h2 class="christmas-promo-title" id="christmasPromoTitle">¡El descuentazo!</h2><div class="christmas-promo-discount">10% OFF</div><p class="christmas-promo-description">Lleva una billetera, de varón o mujer, y una correa; recibe 10% de descuento en un solo combo.</p><a href="#productos" class="christmas-promo-cta" onclick="closeChristmasPromo()">ELEGIR MI COMBO</a><p class="christmas-promo-note">Válido para un solo combo: una billetera + una correa.</p></div></section></div>');
 document.body.style.overflow="hidden";document.getElementById("christmasPromo").addEventListener("click",function(e){if(e.target===this)closeChristmasPromo()});document.addEventListener("keydown",function(e){if(e.key==="Escape")closeChristmasPromo()});
 </script>
