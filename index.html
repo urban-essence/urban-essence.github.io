@@ -3326,7 +3326,7 @@ tu pedido y entrega.
 <div class="footer-column">
 <h3>Contáctanos</h3>
 <a href="mailto:urban.essence.corporativo@gmail.com">✉ urban.essence.corporativo@gmail.com</a>
-<a href="https://wa.me/51987822032" target="_blank" rel="noopener">◉ +51 987 822 032</a><br><a href="https://wa.me/51986788414" target="_blank" rel="noopener">◉ +51 986 788 414</a>
+<a href="https://wa.me/51986788414" target="_blank" rel="noopener">◉ +51 986 788 414</a>
 <div class="footer-socials">
 <a href="#" aria-label="Instagram">◎</a>
 <a href="#" aria-label="Facebook">f</a>
@@ -3413,7 +3413,7 @@ text-align:center;
    CONFIGURACIÓN
 ========================================================= */
 
-const WHATSAPP_NUMBER = "51987822032";
+const WHATSAPP_NUMBER = "51986788414";
 
 const STORE_NAME = "Urban Essence";
 
@@ -5637,9 +5637,9 @@ await shareProduct(id);
    PEDIDO POR WHATSAPP
 ========================================================= */
 
-function chooseWhatsAppNumber(){return new Promise(resolve=>{const o=document.createElement("div");o.style.cssText="position:fixed;inset:0;z-index:99999;background:#000c;display:flex;align-items:center;justify-content:center;padding:20px";o.innerHTML=`<div role="dialog" aria-modal="true" style="background:#111;border:1px solid #d4af37;border-radius:16px;padding:28px 20px;width:min(100%,420px);text-align:center;color:#fff"><button data-x style="float:right;background:none;border:0;color:#f1d35c;font-size:28px">×</button><h2 style="color:#f1d35c">¿A qué número quieres escribir?</h2><p>Elige uno para continuar por WhatsApp</p><button data-n="51987822032" style="display:block;width:100%;padding:16px;margin:12px 0;background:#1d1d1d;color:#f1d35c;border:1px solid #d4af37;border-radius:12px;font-size:18px">+51 987 822 032</button><button data-n="51986788414" style="display:block;width:100%;padding:16px;margin:12px 0;background:#1d1d1d;color:#f1d35c;border:1px solid #d4af37;border-radius:12px;font-size:18px">+51 986 788 414</button></div>`;o.onclick=e=>{if(e.target.dataset.n||e.target.dataset.x||e.target===o){const n=e.target.dataset.n||null;o.remove();resolve(n)}};document.body.append(o);});}
-async function sendWhatsAppOrder(){
-  const selectedNumber=await chooseWhatsAppNumber();if(!selectedNumber)return;
+function chooseWhatsAppNumber(){return "51986788414";}
+function sendWhatsAppOrder(){
+
 
 
 if(cart.length===0){
@@ -5766,7 +5766,7 @@ message+=
 
 
 const url=
-`https://wa.me/${selectedNumber}?text=${encodeURIComponent(message)}`;
+`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
 
 window.open(
